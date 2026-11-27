@@ -8,14 +8,15 @@ basket = []
 
 
 def add_to_basket(item: dict) -> list:
+    '''Adds an item to the basket'''
     basket.append(item)
     return basket
 
 
-def validate_basket_input(basket: list) -> str:
+def validate_basket_input(user_basket: list) -> str:
     '''Checks the validation of the basket given
     and returns an error message if it is not valid'''
-    if len(basket) <= 0 or basket == []:
+    if len(user_basket) <= 0 or user_basket == []:
         return "Basket is empty"
     return "Valid"
 
@@ -27,15 +28,15 @@ def get_receipt_price_text(price: float) -> str:
     return f"£{price:.2f}"
 
 
-def generate_receipt(basket: list) -> str:
+def generate_receipt(user_basket: list) -> str:
     '''Generates the receipt for the user's basket'''
-    basket_validation_check = validate_basket_input(basket)
+    basket_validation_check = validate_basket_input(user_basket)
     if not basket_validation_check == "Valid":
         return basket_validation_check
 
     receipt_text = ""
     total_price = 0
-    for item in basket:
+    for item in user_basket:
         receipt_text += item["name"] + " - " + \
             get_receipt_price_text(item["price"]) + "\n"
         total_price += item["price"]
